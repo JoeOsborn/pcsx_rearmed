@@ -606,7 +606,7 @@ else ifeq ($(platform), emscripten)
    CFLAGS += -sUSE_ZLIB=1
    EXTRA_LDFLAGS += -sUSE_ZLIB=1
    CFLAGS_OPT = -O2
-   CFLAGS += -DNO_DYLIB -DNO_SOCKET
+   CFLAGS += -DNO_DYLIB -DNO_SOCKET --use-port=zlib
    CFLAGS += -msimd128 -ftree-vectorize
    LIBPTHREAD :=
    BUILTIN_GPU = neon
@@ -619,6 +619,11 @@ else ifeq ($(platform), emscripten)
    HAVE_PHYSICAL_CDROM = 0
    USE_LIBRETRO_VFS = 0
    plugins/gpu_neon/psx_gpu/psx_gpu_simd.o: CFLAGS += -msse4.2
+   ifneq ($(pthread),0)
+     CFLAGS += -pthread
+     CXXFLAGS += -pthread
+     LIBPTHREAD := -lpthread
+   endif
 
 # Windows
 else
